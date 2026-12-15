@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS articles (
 );
 
 
-INSERT INTO categories (nom, cat_description) VALUES 
+INSERT IGNORE INTO categories (nom, cat_description) VALUES 
 ('Informatique', 'Ordinateurs, peripheriques et composants'), 
 ('Bureautique', 'Machines et appareils de bureau'), 
 ('Mobilier', 'Chaises, bureaux, rangements et eclairage'), 
@@ -30,7 +30,7 @@ INSERT INTO categories (nom, cat_description) VALUES
 ('Reseau', 'Equipements et câbles de connexion');
 
 
-INSERT INTO articles (nom,reference, Art_descriptions, prix,quantite, id_categorie) VALUES
+INSERT IGNORE INTO articles (nom,reference, Art_descriptions, prix,quantite, id_categorie) VALUES
   ("Clavier mecanique",'ART-0001', "Clavier USB retroeclaire", 450, 24, 1 ),
   ("Souris sans fil",'ART-0002', "Souris optique 2,4 GHz", 120, 50, 1 ),
   ("Ecran 24 pouces",'ART-0003', "ecran Full HD avec port HDMI", 1290, 8, 1 ),
@@ -53,4 +53,6 @@ INSERT INTO articles (nom,reference, Art_descriptions, prix,quantite, id_categor
   ("Carte reseau USB",'ART-0020', "Adaptateur USB 3.0 vers Gigabit" , 150, 0, 4);
 
 
-  UPDATE articles SET quantite = quantite -10 where id = 4;
+UPDATE articles SET quantite = quantite -10 where id = 4;
+
+SELECT * FROM articles where id = 4;
