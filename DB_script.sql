@@ -51,3 +51,6 @@ INSERT INTO articles (nom,reference, Art_descriptions, prix,quantite, id_categor
   ("Bloc-notes A5",'ART-0018', "Lot de 5 blocs quadrilles", 30, 90, 5),
   ("Point d'acces Wi-Fi",'ART-0019', "Point d'acces mural double bande", 680, 3, 4),
   ("Carte reseau USB",'ART-0020', "Adaptateur USB 3.0 vers Gigabit" , 150, 0, 4);
+
+
+  UPDATE articles SET quantite = quantite -10 where id = 4;
