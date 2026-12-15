@@ -66,5 +66,18 @@ DELETE FROM categories WHERE id = 3;
 SELECT * FROM categories WHERE id = 6;
 
 
+SELECT article.*, categorie.nom AS categories
+FROM articles AS article
+INNER JOIN categories AS categorie ON article.id_categorie = categorie.id;
+
+SELECT * from articles WHERE id_categorie = 4;
+SELECT * from articles WHERE prix BETWEEN 100 and 500;
+SELECT * from articles WHERE quantite = 0;
+SELECT * from articles WHERE nom LIKE '%mecani%';
+SELECT * from articles ORDER BY prix DESC LIMIT 5;
+
+-- SELECT count(*) 
+
+
 
 
