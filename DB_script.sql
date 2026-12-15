@@ -5,7 +5,7 @@ USE ArticleManager;
 
 CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
+    nom VARCHAR(100) NOT NULL UNIQUE,
     cat_description TEXT NOT NULL
 );
 
@@ -52,10 +52,19 @@ INSERT IGNORE INTO articles (nom,reference, Art_descriptions, prix,quantite, id_
   ("Point d'acces Wi-Fi",'ART-0019', "Point d'acces mural double bande", 680, 3, 4),
   ("Carte reseau USB",'ART-0020', "Adaptateur USB 3.0 vers Gigabit" , 150, 0, 4);
 
-
+  
+INSERT IGNORE INTO  articles (nom,reference, Art_descriptions, prix,quantite, id_categorie) VALUES ("Câble Ethernet Cat6",'ART-0021', "250MHz 1000Mbps (1Gbps) RJ45" , 54, 800, 5);
 UPDATE articles SET quantite = quantite + 10 WHERE id = 4;
 UPDATE articles SET prix = 600 WHERE id = 19;
 UPDATE articles SET id_categorie = 5 WHERE id = 5;
 DELETE FROM articles WHERE id = 15;
+SELECT * FROM articles WHERE id = 14;
 
-SELECT * FROM articles;
+INSERT IGNORE INTO categories (nom, cat_description) VALUES ('Jardinage', '	Outils de jardin (aucun article)');
+UPDATE categories SET nom = "Equipements informatiques", cat_description = 'Ordinateurs, computer components, cables'  WHERE id = 1;
+DELETE FROM categories WHERE id = 3;
+SELECT * FROM categories WHERE id = 6;
+
+
+
+
