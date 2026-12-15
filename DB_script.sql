@@ -1,0 +1,11 @@
+
+CREATE DATABASE IF NOT EXISTS ArticleManager CHARACTER SET utf8mb4;
+USE ArticleManager;
+
+
+CREATE TABLE IF NOT EXISTS categories (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nom VARCHAR(100) NOT NULL,
+    cat_description TEXT NOT NULL
+);
+
