@@ -53,10 +53,9 @@ INSERT IGNORE INTO articles (nom,reference, Art_descriptions, prix,quantite, id_
   ("Carte reseau USB",'ART-0020', "Adaptateur USB 3.0 vers Gigabit" , 150, 0, 4);
 
 
-UPDATE articles SET quantite = quantite + 10 where id = 4;
-UPDATE articles SET prix = 600 where id = 19;
-UPDATE articles SET id_categorie = 5 where id = 5;
+UPDATE articles SET quantite = quantite + 10 WHERE id = 4;
+UPDATE articles SET prix = 600 WHERE id = 19;
+UPDATE articles SET id_categorie = 5 WHERE id = 5;
+DELETE FROM articles WHERE id = 15;
 
-SELECT * FROM articles where id = 4;
-SELECT * FROM articles where id = 19;
-SELECT * FROM articles where id = 5;
+SELECT * FROM articles;
