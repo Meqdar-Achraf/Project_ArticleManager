@@ -20,3 +20,11 @@ CREATE TABLE IF NOT EXISTS articles (
     id_categorie INT,
     FOREIGN KEY (id_categorie) REFERENCES categories(id)
 );
+
+
+INSERT INTO categories (nom, cat_description) VALUES 
+('Informatique', 'Ordinateurs, peripheriques et composants'), 
+('Bureautique', 'Machines et appareils de bureau'), 
+('Mobilier', 'Chaises, bureaux, rangements et eclairage'), 
+('Papeterie', 'Papier, stylos et fournitures de classement'), 
+('Reseau', 'Equipements et câbles de connexion');
