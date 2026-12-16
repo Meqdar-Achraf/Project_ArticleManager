@@ -1,4 +1,4 @@
-
+drop DATABASE ArticleManager;
 CREATE DATABASE IF NOT EXISTS ArticleManager CHARACTER SET utf8mb4;
 USE ArticleManager;
 
@@ -30,7 +30,7 @@ INSERT IGNORE INTO categories (nom, cat_description) VALUES
 ('Reseau', 'Equipements et câbles de connexion');
 
 
-INSERT IGNORE INTO articles (nom,reference, Art_descriptions, prix,quantite, id_categorie) VALUES
+INSERT IGNORE INTO articles (nom, reference, Art_descriptions, prix,quantite, id_categorie) VALUES
   ("Clavier mecanique",'ART-0001', "Clavier USB retroeclaire", 450, 24, 1 ),
   ("Souris sans fil",'ART-0002', "Souris optique 2,4 GHz", 120, 50, 1 ),
   ("Ecran 24 pouces",'ART-0003', "ecran Full HD avec port HDMI", 1290, 8, 1 ),
@@ -62,7 +62,7 @@ SELECT * FROM articles WHERE id = 14;
 
 INSERT IGNORE INTO categories (nom, cat_description) VALUES ('Jardinage', '	Outils de jardin (aucun article)');
 UPDATE categories SET nom = "Equipements informatiques", cat_description = 'Ordinateurs, computer components, cables'  WHERE id = 1;
-DELETE FROM categories WHERE id = 3;
+-- DELETE FROM categories WHERE id = 3;
 SELECT * FROM categories WHERE id = 6;
 
 
@@ -78,6 +78,30 @@ SELECT * from articles ORDER BY prix DESC LIMIT 5;
 
 -- SELECT count(*) 
 
+SELECT categorie.* , count(article.id) as Total_articles
+FROM categories AS categorie
+LEFT JOIN articles  article ON categorie.id = article.id_categorie
+GROUP BY categorie.id;
 
+SELECT categorie.* , avg(article.prix) as moyenne_prix
+FROM categories AS categorie
+LEFT JOIN articles  article ON categorie.id = article.id_categorie
+GROUP BY categorie.id;
 
+SELECT categorie.* , sum(article.prix*article.quantite) as Total_prix
+FROM categories AS categorie
+LEFT JOIN articles  article ON categorie.id = article.id_categorie
+GROUP BY categorie.id;
 
+SELECT categorie.* 
+FROM categories categorie
+LEFT JOIN articles article ON categorie.id = article.id_categorie
+GROUP BY categorie.id
+HAVING count(article.id > 3);
+
+DELETE FROM categories WHERE id in (
+SELECT id_table.id from(
+select categorie.id from categories as categorie
+LEFT JOIN articles article on categorie.id = article.id_categorie
+GROUP BY categorie.id
+HAVING count(article.id) = 0) as id_table );
