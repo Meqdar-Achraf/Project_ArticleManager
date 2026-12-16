@@ -1,10 +1,13 @@
 <?php
     require __DIR__ . '/database.php';
-    $sql = 'SELECT articles.*, c.nom AS categorie FROM articles
-    JOIN categories c ON articles.id_categorie = c.id
+    $sql = 'SELECT articles.*, categories.nom AS categorie FROM articles
+    JOIN categories ON articles.id_categorie = categories.id
     ORDER BY articles.id ASC';
+    $sqlCategorie = 'SELECT categories.*, count(articles.id) AS Total_article FROM  categories 
+    JOIN articles ON  categories.id = articles.id_categorie
+    GROUP BY categories.id';
     $articles   = $pdo->query($sql)->fetchAll();
-    $categories = $pdo->query('SELECT * FROM categories')->fetchAll();
+    $categories = $pdo->query($sqlCategorie)->fetchAll();
 ?>
 
 
@@ -49,18 +52,18 @@
                     </tr>
                     <?php foreach ($articles as $article): ?>
                     <tr class="border-t">
-                        <td class="px-3 py-2"><?php echo $article['id'] ?></td>
-                        <td class="px-3 py-2"><?php echo $article['reference'] ?></td>
-                        <td class="px-3 py-2"><?php echo $article['nom'] ?></td>
-                        <td class="px-3 py-2"><?php echo $article['categorie'] ?></td>
-                        <td class="px-3 py-2"><?php echo $article['prix'] ?></td>
-                        <td class="px-3 py-2"><?php echo $article['quantite'] ?></td>
+                        <td class="px-3 py-2"><?= $article['id'] ?></td>
+                        <td class="px-3 py-2"><?= $article['reference'] ?></td>
+                        <td class="px-3 py-2"><?= $article['nom'] ?></td>
+                        <td class="px-3 py-2"><?= $article['categorie'] ?></td>
+                        <td class="px-3 py-2"><?= $article['prix'] ?></td>
+                        <td class="px-3 py-2"><?= $article['quantite'] ?></td>
                         <td class="whitespace-nowrap px-3 py-2">
-                            <button type="button" popovertarget="va<?php echo $article['id'] ?>"
+                            <button type="button" popovertarget="va<?= $article['id'] ?>"
                                 class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer ">Voir</button>
-                            <button type="button" popovertarget="ma<?php echo $article['id'] ?>"
+                            <button type="button" popovertarget="ma<?= $article['id'] ?>"
                                 class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer text-teal-700">Modifier</button>
-                            <button type="button" popovertarget="sa<?php echo $article['id'] ?>"
+                            <button type="button" popovertarget="sa<?= $article['id'] ?>"
                                 class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer text-red-700">Supprimer</button>
                         </td>
                     </tr>
@@ -68,63 +71,109 @@
                 </table>
             </div>
         </section>
+        
+        <!-- categories table -->
+        <section id="categories" class="space-y-3">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold">Catégories</h2><button type="button" popovertarget="nc"
+                    class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer bg-amber-400">Ajouter une
+                    catégorie</button>
+            </div>
+            <div class="overflow-x-auto rounded-lg border bg-white">
+                <table class="w-full text-left text-sm">
+                    <tr class="bg-slate-50">
+                        <th class="px-3 py-2">ID</th>
+                        <th class="px-3 py-2">Nom</th>
+                        <th class="px-3 py-2">Description</th>
+                        <th class="px-3 py-2">Articles</th>
+                        <th class="px-3 py-2">Actions</th>
+                    </tr>
+                    <?php foreach ($categories as $categorie): ?>
+                    <tr class="border-t">
+                        <td class="px-3 py-2"><?= $categorie['id'] ?></td>
+                        <td class="px-3 py-2"><?= $categorie['nom'] ?></td>
+                        <td class="px-3 py-2"><?= $categorie['cat_description'] ?></td>
+                        <td class="px-3 py-2"><?= $categorie['Total_article'] ?></td>
+                        <td class="whitespace-nowrap px-3 py-2"><button type="button" popovertarget="vc1"
+                                class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer ">Voir</button><button
+                                type="button" popovertarget="mc1"
+                                class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer text-teal-700">Modifier</button><span
+                                class="text-xs text-slate-500">Contient des articles</span></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </table>
+            </div>
+        </section>
     </main>
-    <div id="va1" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
-        <h2 class="mb-3 text-lg font-bold">Ordinateur portable</h2>
+
+    <!-- modals -->
+    <?php foreach ($articles as $article): ?>
+    <div id="va<?= $article['id'] ?>" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
+        <h2 class="mb-3 text-lg font-bold"><<?= $article['nom'] ?></h2>
         <dl class="grid grid-cols-2 gap-1 text-sm">
             <dt class="text-slate-500">Identifiant</dt>
-            <dd>1</dd>
+            <dd><?= $article['id'] ?></dd>
             <dt class="text-slate-500">Référence</dt>
-            <dd>ART-001</dd>
+            <dd><?= $article['reference'] ?></dd>
             <dt class="text-slate-500">Nom</dt>
-            <dd>Ordinateur portable</dd>
+            <dd><?= $article['nom'] ?></dd>
             <dt class="text-slate-500">Description</dt>
-            <dd>Ordinateur portable - article du catalogue</dd>
+            <dd><?= $article['Art_descriptions'] ?></dd>
             <dt class="text-slate-500">Prix</dt>
-            <dd>6500 DH</dd>
+            <dd><?= $article['prix'] ?></dd>
             <dt class="text-slate-500">Stock</dt>
-            <dd>8</dd>
+            <dd><?= $article['quantite'] ?></dd>
             <dt class="text-slate-500">Créé le</dt>
-            <dd>2026-07-04</dd>
+            <dd><?= $article['date_Creation'] ?></dd>
             <dt class="text-slate-500">Catégorie</dt>
-            <dd>Informatique</dd>
-        </dl><button type="button" popovertarget="va1" popovertargetaction="hide"
+            <dd><?= $article['categorie'] ?></dd>
+        </dl><button type="button" popovertarget="va<?= $article['id'] ?>" popovertargetaction="hide"
             class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer mt-2 border">Fermer</button>
     </div>
-    <div id="ma1" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
-        <h2 class="mb-3 text-lg font-bold">Modifier : Ordinateur portable</h2>
-        <form action="#" class="space-y-2"><label class="block text-sm">Référence<input
-                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="ART-001"
-                    required></label><label class="block text-sm">Nom<input
-                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="Ordinateur portable"
-                    required></label><label class="block text-sm">Description<input
+    <?php endforeach; ?>
+    <?php foreach ($articles as $article): ?>
+    <div id="ma<?= $article['id'] ?>" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
+        <h2 class="mb-3 text-lg font-bold">Modifier : <?= $article['nom'] ?></h2>
+        <form action="#" class="space-y-2">
+            <label class="block text-sm">Référence<input
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="<?= $article['reference'] ?>" required disabled></label>
+            <label class="block text-sm">Nom<input
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="<?= $article['nom'] ?>" required></label>
+            <label class="block text-sm">Description<input
                     class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                    value="Ordinateur portable - article du catalogue"></label><label class="block text-sm">Prix
-                unitaire (DH)<input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="6500"
-                    type="number" min="0" step="0.01" required></label><label class="block text-sm">Quantité en
-                stock<input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="8" type="number"
-                    min="0" required></label><label class="block text-sm">Date de création<input
-                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="2026-07-04" type="date"
+                    value="<?= $article['Art_descriptions'] ?>"></label>
+            <label class="block text-sm">Prix
+                unitaire (DH)<input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="<?= $article['prix'] ?>"
+                    type="number" min="0" step="0.01" required>
+            </label>
+            <label class="block text-sm">Quantité en
+                stock<input class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="<?= $article['quantite'] ?>" type="number"
+                    min="0" required></label>
+            <label class="block text-sm">Date de création<input
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" value="<?= $article['date_Creation'] ?>" type="" disabled
                     required></label><label class="block text-sm">Catégorie<select
                     class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" required>
-                    <option selected>Informatique</option>
-                    <option>Téléphonie</option>
-                    <option>Bureautique</option>
-                    <option>Électroménager</option>
-                    <option>Mobilier</option>
-                    <option>Jardinage</option>
-                </select></label><button
-                class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer bg-teal-800 text-white">Enregistrer</button>
-        </form><button type="button" popovertarget="<?php echo $article['id'] ?>" popovertargetaction="hide"
+                    <?php foreach ($categories as $categorie): ?>
+                    <option ><?php echo $categorie['nom'] ?></option>
+                    <?php endforeach; ?>
+                </select></label>
+                <button class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer bg-teal-800 text-white">Enregistrer</button>
+        </form>
+        <button type="button" popovertarget="ma<?php echo $article['id'] ?>" popovertargetaction="hide"
             class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer mt-2 border">Fermer</button>
-    </div>
-    <div id="sa1" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
-        <h2 class="mb-3 text-lg font-bold">Supprimer « Ordinateur portable » ?</h2>
+        </div>
+    <?php endforeach; ?>
+    <?php foreach ($articles as $article): ?>
+    <div id="sa<?= $article['id'] ?>" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
+        <h2 class="mb-3 text-lg font-bold">Supprimer « <?= $article['nom'] ?> » ?</h2>
         <form action="#"><button
                 class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer bg-red-700 text-white">Supprimer</button>
-        </form><button type="button" popovertarget="sa1" popovertargetaction="hide"
+        </form>
+        <button type="button" popovertarget="sa<?= $article['id'] ?>" popovertargetaction="hide"
             class="rounded-md px-3 py-2 text-sm font-semibold cursor-pointer mt-2 border">Fermer</button>
     </div>
+    <?php endforeach; ?>
+
     <!-- categorie -->
     <div id="vc1" popover class="m-auto w-[min(92vw,28rem)] rounded-xl border p-5 shadow-xl backdrop:bg-black/50">
         <h2 class="mb-3 text-lg font-bold">Informatique</h2>
