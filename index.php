@@ -33,7 +33,7 @@
                         <th class="px-3 py-2">Stock</th>
                         <th class="px-3 py-2">Actions</th>
                     </tr>
-                    <?php require __DIR__ . '/articalTable.php'; ?>
+                    <?php include __DIR__ . '/articalTable.php'; ?>
                 </table>
             </div>
         </section>
@@ -55,7 +55,7 @@
                         <th class="px-3 py-2">Articles</th>
                         <th class="px-3 py-2">Actions</th>
                     </tr>
-                    <?php require __DIR__ . '/categorieTable'; ?>
+                    <?php include __DIR__ . '/categorieTable.php'; ?>
                 </table>
             </div>
         </section>
